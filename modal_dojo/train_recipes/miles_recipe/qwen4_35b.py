@@ -44,7 +44,8 @@ class Qwen4_35B_Miles_Recipe(MilesRecipe):
     sequence_parallel: bool = True
     rollout_num_gpus_per_engine: int = 2
     sglang_ep_size: int | None = 2
-    memory: int | tuple[int, int] | None = (640 * 1024, 1024 * 1024)
+    # CPU optimizer state and the rollout engines' host embeddings coexist.
+    memory: int | tuple[int, int] | None = (1024 * 1024, 1536 * 1024)
     train_function_kwargs: dict[str, int] = field(
         default_factory=lambda: {"ephemeral_disk": 512 * 1024}
     )
