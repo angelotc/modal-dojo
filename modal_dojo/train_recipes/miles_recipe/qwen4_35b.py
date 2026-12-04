@@ -53,7 +53,7 @@ class Qwen4_35B_Miles_Recipe(MilesRecipe):
     ref_load: str = "/checkpoints/Qwen4-35B-A3B_torch_dist_tp2pp1"
     conversion_tensor_model_parallel_size: int | None = 2
     conversion_pipeline_model_parallel_size: int | None = 1
-    convert_ephemeral_disk_mb: int | None = 192 * 1024
+    convert_ephemeral_disk_mb: int | None = 512 * 1024
     no_save_optim: bool = True
     no_load_optim: bool = True
 

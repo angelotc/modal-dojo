@@ -43,6 +43,7 @@ def test_qwen4_uses_upstream_miles_args_for_training_and_conversion() -> None:
 
     nodes, ranks, convert_args = get_checkpoint_conversion_policy(recipe, model=model)
     assert (nodes, ranks) == (1, 2)
+    assert recipe.convert_ephemeral_disk_mb == 512 * 1024
     assert "--tensor-model-parallel-size 2" in convert_args
     assert "--pipeline-model-parallel-size 1" in convert_args
 
