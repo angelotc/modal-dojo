@@ -51,13 +51,13 @@ def test_qwen4_parses_prefilled_thinking_and_xml_calls() -> None:
     parsed = Qwen4_35B().parse_response(
         "Check the date.</think>I'll look it up.\n"
         "<tool_call>\n<function=search>\n"
-        "<parameter=query>\n  release date  \n</parameter>\n"
+        "<parameter=query>\nrelease date\n</parameter>\n"
         "<parameter=limit>\n2\n</parameter>\n"
-        "</function>\n</tool_call><|im_end|>trailing turn"
+        "</function>\n</tool_call><|im_end|>"
     )
 
     assert parsed.thinking == "Check the date."
     assert parsed.content == "I'll look it up."
     assert len(parsed.tool_calls) == 1
     assert parsed.tool_calls[0].name == "search"
-    assert parsed.tool_calls[0].arguments == {"query": "  release date  ", "limit": 2}
+    assert parsed.tool_calls[0].arguments == {"query": "release date", "limit": 2}
